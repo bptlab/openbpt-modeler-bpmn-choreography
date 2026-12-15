@@ -1,13 +1,12 @@
 @import url('bpmn-js/dist/assets/diagram-js.css');
+@import url('bpmn-js/dist/assets/bpmn-js.css');
 @import url('bpmn-js/dist/assets/bpmn-font/css/bpmn.css');
 @import url('../icons/include/css/choreography.css');
 
 
-.link-call-choreo-provider .djs-popup-body .entry.active,  .participant-linking-provider .djs-popup-body .entry.active{
+/* the currently linked choreography or participant */
+.link-call-choreo-provider .djs-popup-entry-name.active,
+.participant-linking-provider .djs-popup-entry-name.active {
     color: var(--popup-header-entry-selected-color);
-    border: solid 1px var(--popup-header-entry-selected-color);
-}
-
-.djs-popup-body > .italic {
-    font-style: italic;
+    font-weight: bold;
 }

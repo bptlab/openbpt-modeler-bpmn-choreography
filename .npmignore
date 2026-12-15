@@ -4,16 +4,9 @@ resources
 assets/icons/raw
 assets/icons/symbol
 assets/icons/include/config.json
-.eslintignore
-.eslintrc
-.travis.yml
-karma.conf.js
-.cache
-.karma-parcel
-.karma-parcel-cache
-bundler.js
+eslint.config.mjs
+CLAUDE.md
 .idea
-dist/*.map
 
 _config.yml
 Gemfile

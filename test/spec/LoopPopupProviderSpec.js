@@ -10,7 +10,7 @@ describe('loop popup provider', function() {
    */
   let invokeAction = function(popupMenu, element, loopType) {
     popupMenu.open(element, 'loop-provider', { x: 0, y: 0 });
-    const entry = Object.values(popupMenu._current.entries).find(x => x.loopType === loopType);
+    const entry = Object.values(popupMenu._current.headerEntries).find(x => x.loopType === loopType);
     entry.action(undefined, entry);
   };
 
@@ -18,15 +18,17 @@ describe('loop popup provider', function() {
 
   beforeEach(bootstrapChorModeler(choreoWithLoops));
 
+
   it('should mark selected loop types as active', function(done) {
     const elem = getChorJS().get('elementRegistry').get('ChoreographyTask_2');
     inject(function(popupMenu) {
       popupMenu.open(elem, 'loop-provider', { x: 0, y: 0 });
-      let entry = Object.values(popupMenu._current.entries).find(x => x.active);
+      let entry = Object.values(popupMenu._current.headerEntries).find(x => x.active);
       expect(entry.loopType).to.equal('Standard');
       done();
     })();
   });
+
 
   it('should be closed on default', function(done) {
     inject(function(popupMenu) {
@@ -34,6 +36,7 @@ describe('loop popup provider', function() {
       done();
     })();
   });
+
 
   it('can be opened', function(done) {
     inject(function(popupMenu) {
@@ -44,16 +47,21 @@ describe('loop popup provider', function() {
     })();
   });
 
+
   it('should toggle loop types exclusively', function(done) {
     const elem = getChorJS().get('elementRegistry').get('ChoreographyTask_2');
     inject(function(popupMenu) {
       invokeAction(popupMenu, elem, 'MultiInstanceParallel');
       invokeAction(popupMenu, elem, 'MultiInstanceSequential');
-      expect(Object.values(popupMenu._current.entries).filter(e => e.active)).to.have.length(1);
+
+      // the popup menu closes on every command stack change
+      popupMenu.open(elem, 'loop-provider', { x: 0, y: 0 });
+      expect(Object.values(popupMenu._current.headerEntries).filter(e => e.active)).to.have.length(1);
       expect(elem.businessObject.loopType).to.equal('MultiInstanceSequential');
       done();
     })();
   });
+
 
   it('should create changes in .bpmn file', function(done) {
     const none_task = getChorJS().get('elementRegistry').get('ChoreographyTask_1');
@@ -80,6 +88,7 @@ describe('loop popup provider', function() {
     });
   });
 
+
   it('should create Standard loop type', function(done) {
     const elem = getChorJS().get('elementRegistry').get('ChoreographyTask_1');
     inject(function(popupMenu) {
@@ -88,6 +97,7 @@ describe('loop popup provider', function() {
       done();
     })();
   });
+
 
   it('should create Multi Instance Parallel loop type', function(done) {
     const elem = getChorJS().get('elementRegistry').get('ChoreographyTask_1');
@@ -98,6 +108,7 @@ describe('loop popup provider', function() {
     })();
   });
 
+
   it('should create Multi Instance Sequential loop type', function(done) {
     const elem = getChorJS().get('elementRegistry').get('ChoreographyTask_1');
     inject(function(popupMenu) {
@@ -106,6 +117,7 @@ describe('loop popup provider', function() {
       done();
     })();
   });
+
 
   it('should remove loop type', function(done) {
     const standard_task = getChorJS().get('elementRegistry').get('ChoreographyTask_2');
@@ -116,13 +128,15 @@ describe('loop popup provider', function() {
     })();
   });
 
+
   it('should have three loop types selectable', function(done) {
     const elem = getChorJS().get('elementRegistry').get('ChoreographyTask_1');
     inject(function(popupMenu) {
       popupMenu.open(elem, 'loop-provider', { x: 0, y: 0 });
-      expect(Object.values(popupMenu._current.entries).map(x => x.loopType)).to.have.members([
-        'MultiInstanceParallel', 'MultiInstanceSequential', 'Standard']);
+      expect(Object.values(popupMenu._current.headerEntries).map(x => x.loopType)).to.have.members([
+        'MultiInstanceParallel', 'MultiInstanceSequential', 'Standard' ]);
       done();
     })();
   });
+
 });

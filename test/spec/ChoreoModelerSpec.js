@@ -6,6 +6,7 @@ import ChoreoModeler from '../../lib/Modeler';
 
 
 describe('choreo modeler', function() {
+
   const choreoWithMultiplicities = require('../resources/tasksWithMultiplicities.bpmn');
   const choreoWithLoops = require('../resources/tasksWithLoopType.bpmn');
 
@@ -35,11 +36,13 @@ describe('choreo modeler', function() {
       });
     });
 
+
     it('should not fail on import of choreo with loops', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
         done();
       });
     });
+
 
     it('should have correct task names', function(done) {
       createModeler(choreoWithMultiplicities).then(modeler => {
@@ -49,6 +52,7 @@ describe('choreo modeler', function() {
         done();
       });
     });
+
 
     it('should have standard loop marker', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
@@ -62,6 +66,7 @@ describe('choreo modeler', function() {
       });
     });
 
+
     it('should have parallel loop marker', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
         const elemReg = modeler.get('elementRegistry');
@@ -73,6 +78,7 @@ describe('choreo modeler', function() {
         done();
       });
     });
+
 
     it('should have sequential loop marker', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
@@ -86,6 +92,7 @@ describe('choreo modeler', function() {
       });
     });
 
+
     it('should have correct bpmn:ChoreographyTask type for Choreo Tasks', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
         const elemReg = modeler.get('elementRegistry');
@@ -95,6 +102,7 @@ describe('choreo modeler', function() {
         done();
       });
     });
+
 
     it('should have one initiating participant', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
@@ -106,6 +114,7 @@ describe('choreo modeler', function() {
       });
     });
 
+
     it('should have exactly two participants for each ChoreoTask', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
         const elemReg = modeler.get('elementRegistry');
@@ -116,6 +125,7 @@ describe('choreo modeler', function() {
       });
     });
 
+
     it('should export xml without error', function(done) {
       createModeler(choreoWithLoops).then(modeler => {
         return modeler.saveXML({ format: true });
@@ -123,6 +133,7 @@ describe('choreo modeler', function() {
         done();
       });
     });
+
   });
 
 });

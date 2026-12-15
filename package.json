@@ -1,6 +1,6 @@
 {
   "name": "@bptlab/openbpt-modeler-bpmn-choreography",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A fork of the chor-js repository for use in the OpenBPT platform.",
   "publishConfig": {
     "access": "public"
@@ -19,11 +19,10 @@
     "lib": "lib"
   },
   "scripts": {
+    "all": "npm run lint && npm test",
     "lint": "eslint .",
-    "test": "karma start",
-    "bundle": "node bundler.js",
-    "prepublishOnly": "npm run bundle",
-    "visualTest": "node ./test/testBundler.js"
+    "test": "karma start test/config/karma.unit.js",
+    "dev": "npm test -- --browsers Chrome --auto-watch --no-single-run"
   },
   "author": {
     "name": "bptlab",
@@ -43,40 +42,28 @@
     "type": "git",
     "url": "https://github.com/bptlab/openbpt-modeler-bpmn-choreography"
   },
-  "assetTypesToStringify": [
-    "bpmn"
-  ],
-  "browserslist": [
-    "last 2 Firefox versions",
-    "last 2 Chrome versions",
-    "last 2 Safari versions",
-    "last 2 Edge versions",
-    "last 2 Opera versions",
-    "last 2 Baidu versions"
-  ],
   "devDependencies": {
-    "chai": "^4.5.0",
-    "eslint": "^6.8.0",
-    "eslint-plugin-bpmn-io": "^0.8.2",
-    "karma": "^5.2.3",
-    "karma-chai": "^0.1.0",
+    "chai": "^6.3.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-bpmn-io": "^2.5.0",
+    "karma": "^6.4.4",
     "karma-chrome-launcher": "^3.2.0",
     "karma-mocha": "^2.0.1",
-    "karma-parcel": "^0.5.2",
-    "mocha": "^8.4.0",
+    "karma-webpack": "^5.0.1",
+    "mocha": "^12.0.3",
     "mocha-test-container-support": "^0.2.0",
-    "parcel-bundler": "^1.12.5",
-    "parcel-plugin-stringify-anything": "^1.2.0",
-    "puppeteer": "^3.3.0",
-    "sinon": "^9.2.4",
-    "sinon-chai": "^3.7.0",
-    "source-map-support": "^0.5.21"
+    "puppeteer": "^26.2.0",
+    "sinon": "^22.1.0",
+    "sinon-chai": "^4.0.1",
+    "webpack": "^5.113.0"
   },
   "dependencies": {
-    "bpmn-js": "^7.5.0",
-    "diagram-js": "^6.8.2",
-    "inherits": "^2.0.4",
-    "min-dash": "^3.8.1",
-    "tiny-svg": "^2.2.4"
+    "bpmn-js": "^18.33.1",
+    "diagram-js": "^15.30.1",
+    "diagram-js-direct-editing": "^3.6.0",
+    "ids": "^3.0.2",
+    "inherits-browser": "^0.1.0",
+    "min-dash": "^5.1.0",
+    "tiny-svg": "^4.1.4"
   }
 }
