@@ -1,13 +1,10 @@
-# chor-js
+# openbpt-modeler-bpmn-choreography
 
-[![Build Status](https://travis-ci.com/bptlab/chor-js.svg?branch=master)](https://travis-ci.com/bptlab/chor-js)
-
-### ***[:rocket: Try it live! :rocket:](https://bpt-lab.org/chor-js-demo/)***
+A fork of [chor-js](https://github.com/bptlab/chor-js) for the OpenBPT platform.
+Unlike chor-js, it only provides ES modules and always displays the first choreography of a file: switching between choreographies was removed.
 
 View and edit [BPMN 2.0](https://www.omg.org/spec/BPMN/2.0.2/) choreography diagrams in the browser.
 Based on [bpmn-js](https://github.com/bpmn-io/bpmn-js/).
-
-[![chor-js screencast](./docs/screencast.gif "chor-js in action")](https://github.com/bptlab/chor-js-demo)
 
 :boom: Supports most of the elements in the choreography diagram standard  
 :boom: Imports/exports standard-compliant BPMN2 XML  
@@ -30,8 +27,8 @@ If you use chor-js in an academic setting, please cite our demo paper:
 Just include the pre-packaged code in your webpage:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chor-js@latest/dist/assets/chor-js.css">
-<script src="https://cdn.jsdelivr.net/npm/chor-js@latest/dist/chor-js-modeler.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bptlab/openbpt-modeler-bpmn-choreography@latest/dist/assets/chor-js.css">
+<script src="https://cdn.jsdelivr.net/npm/@bptlab/openbpt-modeler-bpmn-choreography@latest/dist/chor-js-modeler.min.js"></script>
 <!-- ... or 'viewer' or 'navigated-viewer'! -->
 ```
 
@@ -39,10 +36,10 @@ You can find a sample webpage [here](./docs/prepackaged.html).
 
 ### b) NPM
 
-Install the package via `npm install chor-js` and import chor-js in your application:
+Install the package via `npm install @bptlab/openbpt-modeler-bpmn-choreography` and import it in your application:
 
 ```javascript
-import ChorJS from 'chor-js/lib/Modeler';
+import ChorJS from '@bptlab/openbpt-modeler-bpmn-choreography/lib/Modeler';
 // ... or 'Viewer' or 'NavigatedViewer'!
 ```
 
@@ -66,8 +63,8 @@ const modeler = new ChorJS({
   }
 });
 
-// Load model (optionally with a specific diagram ID)
-await modeler.importXML(xml, '_choreo1');
+// Load model (the first choreography in the XML is displayed)
+await modeler.importXML(xml);
 ```
 
 ## Further Documentation
@@ -76,4 +73,4 @@ As the library is based on [bpmn-js](https://github.com/bpmn-io/bpmn-js/), a lot
 
 ## License
 
-Licensed under the [MIT license](https://github.com/bptlab/chor-js/blob/master/LICENSE).
+Licensed under the [MIT license](./LICENSE).

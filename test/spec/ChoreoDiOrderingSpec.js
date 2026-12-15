@@ -1,4 +1,4 @@
-import { bootstrapChorModeler, getChorJS, inject } from '../TestHelper';
+import { bootstrapChorModeler, getChorJS } from '../TestHelper';
 import { selfAndAllChildren } from 'diagram-js/lib/util/Elements';
 
 describe('feature/di-ordering', function() {
@@ -10,12 +10,7 @@ describe('feature/di-ordering', function() {
     determined through their choreographyActivityShape.
     */
     const nestedXML = require('../resources/nested.bpmn');
-    let _eventBus, _commandStack;
     beforeEach(bootstrapChorModeler(nestedXML));
-    beforeEach(inject(function(eventBus, commandStack) {
-      _eventBus = eventBus;
-      _commandStack = commandStack;
-    }));
     it('places di elements in correct order', function() {
       /* This test loads an incorrectly ordered bpmn file and orders it correctly on export.
       * We ensure that by then checking for each element in the exported xml that it appears after
@@ -67,11 +62,9 @@ describe('feature/di-ordering', function() {
         }
 
         firstDiagram.forEach(checkDiOrder);
-        // We need to switch the diagram here to ensure that we get an update elementRegistry
-        _commandStack.execute('choreography.switch', {
-          id: 'SecondChoreography.-1'
-        });
-        secondDiagram.forEach(checkDiOrder);
+        // Only the first choreography is displayed, i.e., in the element registry. Of the second one,
+        // we can only check the participant bands, as those are checked against their activity's DI.
+        secondDiagram.filter(e => e.csID).forEach(checkDiOrder);
       });
     });
   });
