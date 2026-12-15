@@ -34,7 +34,7 @@ export function getChorJS() {
 }
 
 /* The two functions below had to be copied from 'bpmn-js/test/util/MockEvents' test because that file has an import
-   (getBpmnJS from 'test/TestHelper') that can not be resolvet probably because it is not relative. bpmn-js 7.2
+   (getBpmnJS from 'test/TestHelper') that can not be resolved because it is not relative. bpmn-js 18.33
 */
 /**
  * Create an event with global coordinates
@@ -69,10 +69,13 @@ export function createEvent(target, position, data) {
   return getChorJS().invoke(function(eventBus) {
     data = assign({
       target: target,
+      x: position.x,
+      y: position.y,
       clientX: position.x,
       clientY: position.y,
       offsetX: position.x,
-      offsetY: position.y
+      offsetY: position.y,
+      button: 0
     }, data || {});
 
     return eventBus.createEvent(data);

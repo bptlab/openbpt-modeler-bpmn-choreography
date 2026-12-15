@@ -22,20 +22,6 @@ If you use chor-js in an academic setting, please cite our demo paper:
 
 ## Installation
 
-### a) Pre-Packaged
-
-Just include the pre-packaged code in your webpage:
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@bptlab/openbpt-modeler-bpmn-choreography@latest/dist/assets/chor-js.css">
-<script src="https://cdn.jsdelivr.net/npm/@bptlab/openbpt-modeler-bpmn-choreography@latest/dist/chor-js-modeler.min.js"></script>
-<!-- ... or 'viewer' or 'navigated-viewer'! -->
-```
-
-You can find a sample webpage [here](./docs/prepackaged.html).
-
-### b) NPM
-
 Install the package via `npm install @bptlab/openbpt-modeler-bpmn-choreography` and import it in your application:
 
 ```javascript
@@ -43,10 +29,8 @@ import ChorJS from '@bptlab/openbpt-modeler-bpmn-choreography/lib/Modeler';
 // ... or 'Viewer' or 'NavigatedViewer'!
 ```
 
-You can include the bundled style files from `dist/assets/chor-js.css` or bundle the assets folder on your own.
-
-For a more elaborate example of how to use the package, see [our demo](https://github.com/bptlab/chor-js-demo).
-A development setup is described there as well.
+Also include the styles from `assets/styles/chor-js.css`.
+They import the bpmn-js styles by package name, so your bundler has to resolve them.
 
 ## Usage
 
@@ -57,14 +41,32 @@ const xml; // your BPMN2 choreography XML
 
 // Setup modeler
 const modeler = new ChorJS({
-  container: '#canvas',
-  keyboard: {
-    bindTo: document
-  }
+  container: '#canvas'
 });
 
 // Load model (the first choreography in the XML is displayed)
 await modeler.importXML(xml);
+```
+
+Keyboard shortcuts work while the canvas has the focus.
+
+## Upgrading from 1.x
+
+Version 2 is based on bpmn-js 18 instead of 7.
+
+- The `keyboard.bindTo` option is no longer supported. The keyboard is bound to the canvas.
+- There are no pre-packaged bundles (`dist/`) anymore.
+- The DI of a diagram element is `element.di`, not `element.businessObject.di`.
+- Colors are written in the BPMN in Color format (`color:background-color`, `color:border-color`) in addition to the bpmn.io format.
+
+The [bpmn-js changelog](https://github.com/bpmn-io/bpmn-js/blob/develop/CHANGELOG.md) lists the other changes, which may affect extensions.
+
+## Development
+
+```sh
+npm install
+npm run all  # lint and run the tests in headless Chrome
+npm run dev  # run the tests in a visible Chrome and rerun them on changes
 ```
 
 ## Further Documentation

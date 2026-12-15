@@ -2,8 +2,6 @@ import { bootstrapChorModeler, inject, createCanvasEvent, getBounds } from '../T
 
 import { isMac } from 'diagram-js/lib/util/Platform';
 import sinon from 'sinon';
-import sinonChai from 'sinon-chai';
-chai.use(sinonChai); // eslint-disable-line no-undef
 
 describe('feature/space-tool', function() {
 
@@ -12,6 +10,7 @@ describe('feature/space-tool', function() {
   let Dragging, SpaceTool, ElementRegistry, EventBus;
 
   const injectDependencies = inject(function(dragging, spaceTool, elementRegistry, autoScroll, eventBus) {
+
     /* we inject the dependencies into the global namespace. This way we do not have to wrap every function
     with #inject allowing us nicer integration with mocha and a clearer stacktrace.
     */
@@ -24,8 +23,11 @@ describe('feature/space-tool', function() {
   });
 
   describe('event spaceTool.move', function() {
+
     beforeEach(bootstrapChorModeler(oneTaskXML));
+
     beforeEach(injectDependencies);
+
 
     it('selects messages and bands as movable when moving a task', function() {
       const listener = sinon.spy(function(event) {
@@ -40,12 +42,13 @@ describe('feature/space-tool', function() {
       expect(listener).to.have.been.calledTwice;
     });
 
+
     it('does not select bands as movable or resizable when resizing an activity vertically', function() {
       const listener = sinon.spy(function(event) {
         const context = event.context;
         if (context.initialized) {
           expect(context.movingShapes, 'Bands and Messages are not moving shapes').to.be.empty;
-          expect(context.resizingShapes, 'Only Task is resizing directly').to.have.members([getTask(ElementRegistry)]);
+          expect(context.resizingShapes, 'Only Task is resizing directly').to.have.members([ getTask(ElementRegistry) ]);
         }
       });
       EventBus.on('spaceTool.move', 1 , listener);
@@ -53,12 +56,13 @@ describe('feature/space-tool', function() {
       expect(listener).to.have.been.calledTwice;
     });
 
+
     it('does not select bands or messages as resizable when resizing an activity horizontally', function() {
       const listener = sinon.spy(function(event) {
         const context = event.context;
         if (context.initialized) {
           expect(context.movingShapes, 'No moving shapes').to.be.empty;
-          expect(context.resizingShapes, 'Only Task is resizing directly').to.have.members([getTask(ElementRegistry)]);
+          expect(context.resizingShapes, 'Only Task is resizing directly').to.have.members([ getTask(ElementRegistry) ]);
         }
       });
       EventBus.on('spaceTool.move', 1 , listener);
@@ -71,7 +75,9 @@ describe('feature/space-tool', function() {
 
 
   describe('task moving keeps participants and messages attached', function() {
+
     beforeEach(bootstrapChorModeler(oneTaskXML));
+
     beforeEach(injectDependencies);
 
     const tests = [
@@ -103,7 +109,7 @@ describe('feature/space-tool', function() {
         moveSpaceTool(Dragging, SpaceTool, config);
 
         // check x
-        expect(task.x).to.equal(oldTaskX + (config.deltaX | 0), 'Task moves horizontally');
+        expect(task.x).to.equal(oldTaskX + (config.deltaX || 0), 'Task moves horizontally');
 
         expect(topBand.x).to.equal(task.x, 'Top band horizontal position is equal to task`s horizontal position');
         expect(bottomBand.x).to.equal(task.x, 'Bottom band horizontal position is equal to task`s horizontal position');
@@ -112,7 +118,7 @@ describe('feature/space-tool', function() {
         expect(bottomMessage.x).to.equal(task.x + task.width / 2 - bottomMessage.width / 2, 'Bottom message is centered horizontally');
 
         // check y
-        expect(task.y).to.equal(oldTaskY + (config.deltaY | 0), 'Task moves vertically');
+        expect(task.y).to.equal(oldTaskY + (config.deltaY || 0), 'Task moves vertically');
 
         expect(topBand.y).to.equal(task.y, 'Top band vertical position is equal to task`s vertical position');
         expect(bottomBand.y).to.equal(task.y + task.height - bottomBand.height, 'Top band vertical position is correct');
@@ -126,10 +132,13 @@ describe('feature/space-tool', function() {
 
 
   describe('task resizing keeps messages attached and resizes bands', function() {
+
     beforeEach(bootstrapChorModeler(bigTaskXML));
+
     beforeEach(injectDependencies);
 
     const tests = [
+
       // increasing size
       { deltaX: 100, message: 'increases size when pulling to the right' },
       { startX: 305, startY: 305, deltaX: 100, message: 'increases size when pulling on the band to the right ' },
@@ -194,6 +203,7 @@ describe('feature/space-tool', function() {
     });
 
   });
+
 });
 
 // helpers
